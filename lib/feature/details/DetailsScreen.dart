@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-class Detailsscreen extends StatelessWidget {
-  const Detailsscreen({super.key});
+class DetailsScreen extends StatelessWidget {
+  const DetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
