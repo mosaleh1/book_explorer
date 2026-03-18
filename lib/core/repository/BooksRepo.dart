@@ -6,8 +6,8 @@ class BooksRepo {
   final BooksClient booksClient;
   BooksRepo(this.booksClient);
 
-  Future<List<Book>> getBooks() async {
-    final books = await booksClient.getBooks();
+  Future<List<Book>> getBooks(String searchQuery) async {
+    final books = await booksClient.getBooks(searchQuery);
     return books;
   }
 }

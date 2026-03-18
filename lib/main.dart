@@ -27,10 +27,22 @@ class BooksApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Books App',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: Colors.red,
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF5D4037),
+          primary: const Color(0xFF5D4037),
+          secondary: const Color(0xFFD4AF37),
+          surface: const Color(0xFFF5F5F5),
+        ),
+        scaffoldBackgroundColor: const Color(0xFFF5F5F5),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFF5F5F5),
+          elevation: 0,
+        ),
       ),
-      home: Homescreen(),
+      home: const Homescreen(),
     );
   }
 }

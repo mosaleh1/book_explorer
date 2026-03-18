@@ -13,7 +13,7 @@ class DetailsScreen extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: colorScheme.surface,
       body: Stack(
         children: [
           // Background Image (Blurred)
@@ -100,9 +100,9 @@ class DetailsScreen extends StatelessWidget {
               SliverToBoxAdapter(
                 child: Container(
                   width: double.infinity,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
+                  decoration: BoxDecoration(
+                    color: colorScheme.surface,
+                    borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(40),
                       topRight: Radius.circular(40),
                     ),
@@ -145,7 +145,7 @@ class DetailsScreen extends StatelessWidget {
                               : 'by ${book.authors!.join(', ')}',
                           style: TextStyle(
                             fontSize: 18,
-                            color: Colors.grey[600],
+                            color: colorScheme.secondary,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -155,23 +155,24 @@ class DetailsScreen extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            _buildInfoItem(Icons.star, book.averageRating?.toString() ?? 'N/A', 'Rating'),
-                            _buildInfoItem(Icons.menu_book, '${book.pageCount ?? 'N/A'}', 'Pages'),
-                            _buildInfoItem(Icons.language, book.language?.toUpperCase() ?? 'N/A', 'Lang'),
+                            _buildInfoItem(Icons.star, book.averageRating?.toString() ?? 'N/A', 'Rating', const Color(0xFFD4AF37)),
+                            _buildInfoItem(Icons.menu_book, '${book.pageCount ?? 'N/A'}', 'Pages', colorScheme.secondary),
+                            _buildInfoItem(Icons.language, book.language?.toUpperCase() ?? 'N/A', 'Lang', colorScheme.secondary),
                           ],
                         ),
                         
                         const Padding(
                           padding: EdgeInsets.symmetric(vertical: 32),
-                          child: Divider(thickness: 1, color: Color(0xFFEEEEEE)),
+                          child: Divider(thickness: 1, color: Color(0xFFE0D8D0)),
                         ),
 
                         // Description
-                        const Text(
+                        Text(
                           'Description',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
+                            color: colorScheme.primary,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -179,7 +180,7 @@ class DetailsScreen extends StatelessWidget {
                           book.description ?? 'No description available.',
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.grey[800],
+                            color: colorScheme.primary.withOpacity(0.85),
                             height: 1.8,
                           ),
                         ),
@@ -233,10 +234,10 @@ class DetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoItem(IconData icon, String value, String label) {
+  Widget _buildInfoItem(IconData icon, String value, String label, Color color) {
     return Column(
       children: [
-        Icon(icon, color: Colors.amber, size: 24),
+        Icon(icon, color: color, size: 24),
         const SizedBox(height: 8),
         Text(
           value,
@@ -244,7 +245,7 @@ class DetailsScreen extends StatelessWidget {
         ),
         Text(
           label,
-          style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+          style: TextStyle(fontSize: 12, color: color.withOpacity(0.6)),
         ),
       ],
     );

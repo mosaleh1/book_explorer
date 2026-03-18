@@ -10,14 +10,13 @@ class DioBooksClientImplementation implements BooksClient {
   DioBooksClientImplementation(this.dio);
 
   @override
-  Future<List<Book>> getBooks() async {
+  Future<List<Book>> getBooks(String searchQuery) async {
     final key = dotenv.env['GOOGLE_API_KEY'];
     // get method
     final response = await dio.get(
       "/volumes",
       queryParameters: {
-        "q": "subject:fiction",
-        "orderBy": "newest",
+        "q": searchQuery,
         "maxResults": 10,
         "printType": "books",
         "key": key,

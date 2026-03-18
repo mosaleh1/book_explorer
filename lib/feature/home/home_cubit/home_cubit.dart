@@ -8,17 +8,19 @@ part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   final BooksRepo repo;
-  HomeCubit(this.repo) : super(HomeInitial()){
-    getBooks();
-  }
+  HomeCubit(this.repo) : super(HomeInitial());
 
-  void getBooks() async {
+  void getBooks(String searchQuery) async {
     emit(BooksLoading());
     try {
-      final books = await repo.getBooks();
+      final books = await repo.getBooks(searchQuery);
       emit(BooksLoaded(books));
     } catch (e) {
       emit(ErrorState(e.toString()));
     }
+  }
+
+  void clearBooks(){
+    emit(BooksLoaded([]));
   }
 }
